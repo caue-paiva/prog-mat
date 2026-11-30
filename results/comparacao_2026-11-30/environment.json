@@ -1,0 +1,23 @@
+{
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "logical_cpus": 16,
+  "packages": {
+    "gurobipy": "13.0.3",
+    "pyscipopt": "6.3.0",
+    "numpy": "2.5.5"
+  },
+  "arguments": {
+    "command": "benchmark",
+    "time_limit": 10.0,
+    "no_reduction": false,
+    "out": "results/comparacao_2026-11-30",
+    "instances": "Cópias idênticas das instâncias de 50, 100 e 200 itens em instances/",
+    "methods": [
+      "gurobi",
+      "scip"
+    ]
+  },
+  "base_commit": "a2943f1ea499052a24b09e428c8ccc51956a7124"
+}

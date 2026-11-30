@@ -1,0 +1,45 @@
+
+Gurobi 13.0.3 (win64) logging started Mon Nov 30 09:57:16 2026
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (win64 - Windows 11+.0 (26200.2))
+
+CPU model: AMD Ryzen 7 7800X3D 8-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  60
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Threads  1
+
+Optimize a model with 4926 rows, 867 columns and 12268 nonzeros (Min)
+Model fingerprint: 0xe5e74c44
+Model has 17 linear objective coefficients
+Variable types: 0 continuous, 867 integer (867 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 2007 rows and 0 columns
+Presolve time: 0.04s
+Presolved: 2919 rows, 867 columns, 15400 nonzeros
+Variable types: 0 continuous, 867 integer (867 binary)
+Found heuristic solution: objective 17.0000000
+
+Root relaxation: cutoff, 244 iterations, 0.01 seconds (0.01 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0     cutoff    0        17.00000   17.00000  0.00%     -    0s
+
+Explored 1 nodes (244 simplex iterations) in 0.05 seconds (0.09 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 1: 17 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 1.700000000000e+01, best bound 1.700000000000e+01, gap 0.0000%

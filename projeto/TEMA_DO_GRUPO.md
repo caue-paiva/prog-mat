@@ -17,13 +17,13 @@ Características definidas:
 - **Baús podem ter capacidades diferentes.**
 - **Objetivo:** minimizar a quantidade de baús utilizados; não minimizar custo, desperdício ou valor de itens descartados.
 
-Capacidades, consumos e categorias são hipotéticos. Não apresentar o cenário como dados coletados de um jogo comercial nem como restrições reais de um produto existente. O enunciado pede aplicação real: registrar essa diferença e validar com o professor a aceitação do cenário fictício como aplicação prática antes da entrega. Isso não impede desenvolver e estudar o modelo proposto.
+Capacidades, consumos e categorias são hipotéticos. Não apresentar o cenário como dados coletados de um jogo comercial nem como restrições reais de um produto existente. O Grupo 7 apresentou o tema ao professor na primeira apresentação. Segundo o grupo, o professor gostou do caráter diferenciado do tema.
 
 ## Apresentação 1
 
 **11/11 — Aula 21 — Apresentação 1 do trabalho: modelagem e solução utilizando solver.**
 
-O usuário informou dia e mês; no contexto do projeto de 2026, a interpretação de trabalho é **11/11/2026**. Não foram informados horário, duração, formato ou data da segunda apresentação. Para essa etapa, preparar cenário, conjuntos/dados, formulação, implementação via solver e resultados efetivamente obtidos. O projeto completo continua exigindo Gurobi, SCIP e método alternativo conforme o enunciado.
+O usuário informou dia e mês; no contexto do projeto de 2026, a interpretação de trabalho é **11/11/2026**. A Apresentação 2 será em 09/12/2026, Aula 29, sobre o método de solução heurístico ou meta-heurístico. Horário, duração e formato ainda não foram informados. Para essa etapa, preparar cenário, conjuntos/dados, formulação, implementação via solver e resultados efetivamente obtidos. O projeto completo continua exigindo Gurobi, SCIP e método alternativo conforme o enunciado.
 
 ## Exemplo ilustrativo fornecido
 
@@ -41,7 +41,7 @@ Este quadro ilustra a apresentação de uma alocação. Não define tamanhos ind
 - **First-Fit Decreasing adaptado**, verificando capacidade e compatibilidade antes de alocar cada item.
 - Comparar instâncias com **20, 50, 100 e 200 itens**.
 
-Esses tamanhos são a proposta experimental informada pelo usuário, não quantidade de instâncias fixada pelo professor. A licença restrita de Gurobi não suporta todos esses tamanhos no modelo compacto com m=n; confirmar licença acadêmica para executar a comparação completa. Não reduzir silenciosamente o experimento para caber na licença.
+Esses tamanhos são a proposta experimental informada pelo usuário, não quantidade de instâncias fixada pelo professor. A licença restrita de Gurobi não suporta todos esses tamanhos no modelo compacto com m=n; a rodada com licença acadêmica completou a comparação de 50, 100 e 200 itens. Não reduzir silenciosamente o experimento para caber na licença.
 
 ## Tradução matemática proposta
 

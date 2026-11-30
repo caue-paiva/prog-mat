@@ -1,0 +1,27 @@
+{
+  "instance_id": "game_n200_s11",
+  "method": "scip",
+  "status": "no_solution",
+  "raw_status": "timelimit",
+  "objective": null,
+  "bins": [],
+  "lower_bound": null,
+  "native_gap": null,
+  "gap_percent": null,
+  "build_seconds": 0.8957232999998723,
+  "optimization_seconds": 10.0,
+  "total_seconds": 10.709810099999913,
+  "validated": false,
+  "parameters": {
+    "time_limit": 10.0,
+    "threads": 1,
+    "seed": 0,
+    "mip_gap": 0,
+    "reduce_candidates": true,
+    "warm_start": false
+  },
+  "version": "PySCIPOpt 6.3.0; SCIP 10.0.2",
+  "candidate_chests": 58,
+  "n": 200,
+  "input_sha256": "787f977b603df5b52e88c70dab9f77964e80b2be65c82f0825af18dcfa15c7d7"
+}

@@ -1,0 +1,54 @@
+
+Gurobi 13.0.3 (win64) logging started Mon Nov 30 09:56:10 2026
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (win64 - Windows 11+.0 (26200.2))
+
+CPU model: AMD Ryzen 7 7800X3D 8-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  60
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Threads  1
+
+Optimize a model with 203498 rows, 12663 columns and 444270 nonzeros (Min)
+Model fingerprint: 0x3751fa24
+Model has 63 linear objective coefficients
+Variable types: 0 continuous, 12663 integer (12663 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve added 0 rows and 9 columns
+Presolve removed 48305 rows and 0 columns
+Presolve time: 1.75s
+Presolved: 155193 rows, 12672 columns, 430330 nonzeros
+Variable types: 0 continuous, 12672 integer (12663 binary)
+Found heuristic solution: objective 63.0000000
+Root relaxation presolved: 12672 rows, 167865 columns, 443002 nonzeros
+
+
+Use crossover to convert LP symmetric solution to basic solution...
+Crossover time: 0.04 seconds (0.05 work units)
+
+Root relaxation: objective 6.190000e+01, 2992 iterations, 0.58 seconds (0.86 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   61.90000    0   20   63.00000   61.90000  1.75%     -    2s
+     0     0   62.00000    0   10   63.00000   62.00000  1.59%     -    2s
+H    0     0                      62.0000000   62.00000  0.00%     -    3s
+     0     0   62.00000    0   10   62.00000   62.00000  0.00%     -    3s
+
+Explored 1 nodes (3750 simplex iterations) in 3.16 seconds (4.49 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 2: 62 63 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 6.200000000000e+01, best bound 6.200000000000e+01, gap 0.0000%

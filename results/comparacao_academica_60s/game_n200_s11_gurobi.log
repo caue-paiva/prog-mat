@@ -1,0 +1,53 @@
+
+Gurobi 13.0.3 (win64) logging started Mon Nov 30 09:55:19 2026
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (win64 - Windows 11+.0 (26200.2))
+
+CPU model: AMD Ryzen 7 7800X3D 8-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  60
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Threads  1
+
+Optimize a model with 187364 rows, 11658 columns and 409012 nonzeros (Min)
+Model fingerprint: 0x057147a1
+Model has 58 linear objective coefficients
+Variable types: 0 continuous, 11658 integer (11658 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 50346 rows and 0 columns
+Presolve time: 1.24s
+Presolved: 137018 rows, 11658 columns, 399029 nonzeros
+Variable types: 0 continuous, 11658 integer (11658 binary)
+Found heuristic solution: objective 58.0000000
+Root relaxation presolved: 11658 rows, 148676 columns, 410687 nonzeros
+
+
+Use crossover to convert LP symmetric solution to basic solution...
+Crossover time: 0.03 seconds (0.04 work units)
+
+Root relaxation: objective 5.666667e+01, 2048 iterations, 0.37 seconds (0.57 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   56.66667    0   19   58.00000   56.66667  2.30%     -    2s
+     0     0   56.75000    0   26   58.00000   56.75000  2.16%     -    2s
+H    0     0                      57.0000000   56.75000  0.44%     -    2s
+     0     0   56.75000    0   26   57.00000   56.75000  0.44%     -    2s
+
+Explored 1 nodes (3602 simplex iterations) in 2.36 seconds (3.74 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 2: 57 58 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 5.700000000000e+01, best bound 5.700000000000e+01, gap 0.0000%

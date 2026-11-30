@@ -1,0 +1,162 @@
+{
+  "instance_id": "game_n50_s11",
+  "method": "gurobi",
+  "status": "optimal",
+  "raw_status": 2,
+  "objective": 14,
+  "bins": [
+    {
+      "chest_id": "b000",
+      "items": [
+        "i018",
+        "i020",
+        "i030",
+        "i036"
+      ],
+      "load": 18
+    },
+    {
+      "chest_id": "b001",
+      "items": [
+        "i033",
+        "i037",
+        "i042",
+        "i045",
+        "i046"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b002",
+      "items": [
+        "i006",
+        "i007",
+        "i012",
+        "i040",
+        "i049"
+      ],
+      "load": 17
+    },
+    {
+      "chest_id": "b003",
+      "items": [
+        "i001",
+        "i015",
+        "i023",
+        "i026"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b004",
+      "items": [
+        "i003",
+        "i009",
+        "i048"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b005",
+      "items": [
+        "i016",
+        "i017",
+        "i021",
+        "i035",
+        "i047"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b006",
+      "items": [
+        "i000",
+        "i013",
+        "i027",
+        "i041"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b007",
+      "items": [
+        "i002",
+        "i011"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b008",
+      "items": [
+        "i024",
+        "i025",
+        "i034",
+        "i043"
+      ],
+      "load": 14
+    },
+    {
+      "chest_id": "b009",
+      "items": [
+        "i019",
+        "i028",
+        "i031"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b010",
+      "items": [
+        "i014",
+        "i029",
+        "i032"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b011",
+      "items": [
+        "i039",
+        "i044"
+      ],
+      "load": 13
+    },
+    {
+      "chest_id": "b012",
+      "items": [
+        "i004",
+        "i008",
+        "i038"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b013",
+      "items": [
+        "i005",
+        "i010",
+        "i022"
+      ],
+      "load": 15
+    }
+  ],
+  "lower_bound": 14.0,
+  "native_gap": 0.0,
+  "gap_percent": 0.0,
+  "build_seconds": 0.03212169999983416,
+  "optimization_seconds": 0.06099987030029297,
+  "total_seconds": 0.09549149999998008,
+  "validated": true,
+  "parameters": {
+    "time_limit": 60.0,
+    "threads": 1,
+    "seed": 0,
+    "mip_gap": 0,
+    "reduce_candidates": true,
+    "warm_start": false
+  },
+  "version": "13.0.3",
+  "candidate_chests": 15,
+  "n": 50,
+  "input_sha256": "1cdbcadb98bfb7cfa8c1162b9e4a87ae9fb59dd6dfc288bfeb8222facf831bb1"
+}

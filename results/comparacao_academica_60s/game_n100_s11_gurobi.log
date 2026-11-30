@@ -1,0 +1,53 @@
+
+Gurobi 13.0.3 (win64) logging started Mon Nov 30 09:55:12 2026
+
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (win64 - Windows 11+.0 (26200.2))
+
+CPU model: AMD Ryzen 7 7800X3D 8-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  60
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Threads  1
+
+Optimize a model with 23468 rows, 3030 columns and 55676 nonzeros (Min)
+Model fingerprint: 0x02e0d9dd
+Model has 30 linear objective coefficients
+Variable types: 0 continuous, 3030 integer (3030 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 2e+01]
+  Objective range  [1e+00, 1e+00]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [1e+00, 1e+00]
+
+Presolve removed 6520 rows and 0 columns
+Presolve time: 0.17s
+Presolved: 16948 rows, 3030 columns, 60350 nonzeros
+Variable types: 0 continuous, 3030 integer (3030 binary)
+Found heuristic solution: objective 30.0000000
+Root relaxation presolved: 16948 rows, 3030 columns, 60350 nonzeros
+
+
+Use crossover to convert LP symmetric solution to basic solution...
+Crossover time: 0.02 seconds (0.02 work units)
+
+Root relaxation: objective 2.860000e+01, 1357 iterations, 0.09 seconds (0.12 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+     0     0   28.60000    0   10   30.00000   28.60000  4.67%     -    0s
+     0     0   28.70000    0   31   30.00000   28.70000  4.33%     -    0s
+H    0     0                      29.0000000   28.70000  1.03%     -    0s
+     0     0   28.70000    0   31   29.00000   28.70000  1.03%     -    0s
+
+Explored 1 nodes (2503 simplex iterations) in 0.35 seconds (0.53 work units)
+Thread count was 1 (of 16 available processors)
+
+Solution count 2: 29 30 
+
+Optimal solution found (tolerance 0.00e+00)
+Best objective 2.900000000000e+01, best bound 2.900000000000e+01, gap 0.0000%

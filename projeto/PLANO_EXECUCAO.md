@@ -30,4 +30,4 @@ Mesmas entradas, uma thread, seed solver 0, gap alvo zero, sem warm start. Pilot
 
 ## 5. Entrega e pendências externas
 
-Plano, código, testes, instâncias, resultados brutos/CSV, relatório PDF e fonte editável, instruções e roteiros de apresentação. Preparar material para 11/11/2026 (Aula 21); segunda apresentação sem data informada. O PDF solicita aplicação real: confirmar com o professor a aceitação do cenário fictício. Identificar integrantes e confirmar originalidade em relação aos demais grupos. Se Gurobi bloquear tamanhos maiores, entregar evidência e comando de reexecução, sem declarar comparação completa.
+Plano, código, testes, instâncias, resultados brutos/CSV, relatório PDF e fonte editável, instruções e roteiros de apresentação. Preparar material para 11/11/2026 (Aula 21); segunda apresentação em 09/12/2026 (Aula 29), sobre o método heurístico ou meta-heurístico. O PDF solicita aplicação real: confirmar com o professor a aceitação do cenário fictício. Identificar integrantes e confirmar originalidade em relação aos demais grupos. Se Gurobi bloquear tamanhos maiores, entregar evidência e comando de reexecução, sem declarar comparação completa.

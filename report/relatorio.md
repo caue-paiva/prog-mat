@@ -2,9 +2,13 @@
 
 **Restrições de compatibilidade e capacidade | SME 0110 - Programação Matemática**
 
-Relatório técnico de implementação e experimentos. Versão de 04/11/2026. Cenário fictício e dados sintéticos. Autoria e composição do grupo devem ser identificadas pelos integrantes antes da submissão.
+**Grupo 7 | Bacharelado em Ciências de Computação | ICMC-USP**
 
-**Situação da entrega:** código e validação implementados; Gurobi e SCIP executados em instâncias de 20 itens; licença Gurobi disponível impede os experimentos maiores. O relatório distingue execuções concluídas, limites de tempo e indisponibilidades. A comparação integral dos quatro tamanhos ainda depende de licença adequada. A aceitação do cenário fictício como aplicação prática deve ser confirmada com o professor.
+Ayrton da Costa Ganem Filho, Cauê Paiva Lira, Letícia Barbosa Neves, Luiz Felipe Diniz Costa e Yuri Donizete Claudino de Faria Santos.
+
+Relatório técnico de implementação e experimentos. Versão de 30/11/2026. Cenário fictício e dados sintéticos.
+
+**Situação da entrega:** modelo, FFD e validação implementados. O piloto compara os solvers em 20 itens. A rodada com licença acadêmica compara Gurobi e SCIP em 50, 100 e 200 itens.
 
 ## 1. Introdução
 
@@ -12,9 +16,7 @@ Jogadores de sobrevivência acumulam madeira, pedra, metal, alimentos, poções 
 
 O cenário foi proposto pelo grupo e não corresponde a regras ou dados coletados de um jogo comercial. A analogia computacional é a consolidação de materiais em recipientes limitados, com separação de classes incompatíveis. A implementação pode apoiar o planejamento de inventário de um jogo ou servir de protótipo para alocação logística, mas a transferência industrial exigiria validar unidades, restrições de segurança e dados reais.
 
-O Bin Packing com conflitos foi estudado por Muritiba et al. [1], combinando restrições de capacidade com incompatibilidades entre itens. Dósa [2] apresenta a garantia de aproximação do FFD clássico, que ordena itens por tamanho antes de aplicar First Fit. Essa garantia não é assumida aqui: estoque finito, capacidades diferentes e conflitos alteram o problema. Bacci e Nicoloso [3] mostram que a estrutura do grafo de conflitos pode afetar a dificuldade dos benchmarks; por isso, uma única família de conflitos por categoria não sustenta conclusões gerais de desempenho.
-
-A base didática é o PDF do projeto e os materiais do Archive.zip [6]: Aula 05 fornece o modelo de empacotamento; Aula 06 e o notebook de dimensionamento de lotes exemplificam vínculos entre decisões e ativação; Aula 08 fundamenta a alocação como partição. Os materiais de Simplex ajudam a interpretar relaxações e limites, mas não substituem a exigência de solução inteira e heurística.
+O Bin Packing com conflitos foi estudado por Fernandes Muritiba et al. (2010), combinando restrições de capacidade com incompatibilidades entre itens. Dósa (2007) apresenta a garantia de aproximação do FFD clássico, que ordena itens por tamanho antes de aplicar First Fit. Essa garantia não é assumida aqui: estoque finito, capacidades diferentes e conflitos alteram o problema. Bacci e Nicoloso (2017) mostram que a estrutura do grafo de conflitos pode afetar a dificuldade dos benchmarks; por isso, uma única família de conflitos por categoria não sustenta conclusões gerais de desempenho.
 
 ## 2. Modelagem Matemática
 
@@ -26,7 +28,7 @@ As decisões operacionais adotadas nesta implementação são configuráveis e n
 
 ### 2.2 Variáveis, função objetivo e restrições
 
-x_ij é binária e vale 1 quando o item i é alocado ao baú j. y_j é binária e vale 1 quando o baú j é utilizado. O mesmo modelo é construído nas APIs nativas de Gurobi [4] e PySCIPOpt [5]. A notação sum indica somatório sobre o conjunto especificado.
+x_ij é binária e vale 1 quando o item i é alocado ao baú j. y_j é binária e vale 1 quando o baú j é utilizado. O mesmo modelo é construído nas APIs nativas de Gurobi (Gurobi Optimization, 2026) e PySCIPOpt (PySCIPOpt, 2026). A notação sum indica somatório sobre o conjunto especificado.
 
 | Família | Formulação | Interpretação |
 |---|---|---|
@@ -49,6 +51,8 @@ O inventário original dos experimentos tem m=n. Se FFD produz solução complet
 A prova depende de a compatibilidade ser exclusivamente entre itens, sem custo ou restrição por tipo de recipiente. Selecionar arbitrariamente U baús, ou aplicar a redução a uma extensão com baús especializados, não teria a mesma garantia.
 
 O limite inferior de volume é o menor k cuja soma das k maiores capacidades cobre a soma dos tamanhos. Ele ignora indivisibilidade e conflitos, portanto pode ser fraco. Se não houver k, o inventário é insuficiente. Nos resultados dos solvers, LB significa o melhor bound global da busca, não necessariamente a relaxação linear inicial. Com incumbente UB, o gap comum é 100*(UB-LB)/max(abs(UB),1), em porcentagem. O gap nativo de cada solver é armazenado separadamente, em fração. Ausência de bound ou incumbente gera null, não zero.
+
+Na minimização, uma alocação inteira válida dá um limitante superior e uma relaxação dá um limitante inferior. A busca atualiza o limitante global ao explorar e podar nós. Cortes válidos podem excluir soluções fracionárias e fortalecer o limitante, preservando as soluções inteiras.
 
 ## 3. Solução via Solvers de Otimização
 
@@ -79,9 +83,11 @@ A tabela mostra objetivo e tempo total em segundos. Ótimos dos solvers têm gap
 | 200 / 22 | 60 | - / T | 11.2809 | - / L | 1.2946 |
 | 200 / 33 | 63 | - / T | 11.7442 | - / L | 1.4839 |
 
-SCIP provou o ótimo nas nove instâncias com até 100 itens. Gurobi provou os mesmos objetivos nas três instâncias de 20 itens. Em 50, 100 e 200 itens, Gurobi encerrou com erro de licença 10010, “Model too large for size-limited license”. Esses tempos medem preparação e falha, não desempenho de otimização; não entram em uma classificação de rapidez. A comparação entre os solvers é válida apenas no subconjunto de 20 itens, no qual Gurobi apresentou menores tempos nesta execução única. Não se conclui superioridade geral.
+SCIP provou o ótimo nas nove instâncias com até 100 itens. Gurobi provou os mesmos objetivos nas três instâncias de 20 itens. Em 50, 100 e 200 itens, Gurobi encerrou com erro de licença 10010, “Model too large for size-limited license”. Esses tempos medem preparação e falha, não desempenho de otimização; não entram em uma classificação de rapidez. A comparação do piloto entre os solvers cobre o subconjunto de 20 itens, no qual Gurobi apresentou menores tempos nesta execução única. Não se conclui superioridade geral.
 
 Em 200 itens, SCIP encerrou o piloto com status timelimit, sem incumbente e sem bound global finito registrado. Isso não significa infactibilidade: FFD fornece uma solução completa para cada entrada. O tempo total ultrapassa 10 s porque construção e extração não estão dentro do limite de otimização. Não há gap de solver definido sem solução inteira.
+
+No caso 20/22, o FFD encontrou uma alocação de 6 baús, que dá um limitante superior independente. A relaxação na raiz registrada no log do Gurobi vale cerca de 4,9333. Como o objetivo inteiro conta baús, esse valor implica um limitante inferior de 5. Os dois solvers encontraram e certificaram uma solução de 5 baús. O gap final é de 0%, com o limitante global final igual a 5.
 
 ### 3.3 Validação e rastreabilidade
 
@@ -99,21 +105,61 @@ Após a ausência de incumbentes no piloto, repetiu-se somente SCIP em 200 itens
 | game_n200_s22 | optimal | 59 | 59.0 | 0.00 | 34.309 |
 | game_n200_s33 | feasible | 63 | 62.0 | 1.59 | 61.421 |
 
-A rodada complementar provou os ótimos 57 e 59 nas sementes 11 e 22. Na semente 33, encontrou 63 baús e bound 62, com gap de 1,59%; o ótimo pode ser 62 ou 63. A execução de 60 s melhora o conhecimento sobre as instâncias, sem resolver a pendência de Gurobi.
+A rodada complementar provou os ótimos 57 e 59 nas sementes 11 e 22. Na semente 33, encontrou 63 baús e bound 62, com gap de 1,59%; o ótimo pode ser 62 ou 63. A seção 3.6 apresenta uma rodada posterior dos dois solvers com o mesmo limite de 60 s.
+
+### 3.5 Reexecução local de 50, 100 e 200 itens
+
+Em 30/11/2026, os dois solvers foram acionados nas mesmas nove instâncias em Windows 11 com Python 3.14.3, Gurobi 13.0.3 e PySCIPOpt 6.3.0. A rodada usou uma thread, semente 0, a mesma redução de candidatos, sem warm start e limite de 10 s de otimização por instância. Os arquivos brutos, tempos e hashes estão em results/comparacao_2026-11-30. As seis alocações completas passaram pela validação independente.
+
+| n / semente | SCIP status | Baús | LB global | Gap % | Total s | Gurobi status |
+|---|---|---|---|---|---|---|
+| 50 / 11 | Ótimo | 14 | 14.0 | 0.0 | 0.162 | Licença (10010) |
+| 50 / 22 | Ótimo | 16 | 16.0 | 0.0 | 0.126 | Licença (10010) |
+| 50 / 33 | Ótimo | 17 | 17.0 | 0.0 | 0.142 | Licença (10010) |
+| 100 / 11 | Ótimo | 29 | 29.0 | 0.0 | 1.926 | Licença (10010) |
+| 100 / 22 | Ótimo | 29 | 29.0 | 0.0 | 1.529 | Licença (10010) |
+| 100 / 33 | Ótimo | 31 | 31.0 | 0.0 | 1.857 | Licença (10010) |
+| 200 / 11 | Tempo limite | - | - | - | 10.710 | Licença (10010) |
+| 200 / 22 | Tempo limite | - | - | - | 10.664 | Licença (10010) |
+| 200 / 33 | Tempo limite | - | - | - | 10.424 | Licença (10010) |
+
+SCIP reproduziu os seis ótimos de 50 e 100 itens. Em 200 itens, atingiu o limite de 10 s sem incumbente nem limitante global finito. A seção 3.4 registra os resultados de 60 s obtidos no ambiente original. O Gurobi retornou erro 10010 nos nove casos antes de resolver os modelos. A seção 3.6 registra a comparação após a ativação da licença acadêmica.
+
+### 3.6 Comparação com a licença acadêmica
+
+Após a ativação da licença acadêmica, os dois solvers foram executados no mesmo ambiente Windows da seção 3.5, com limite de 60 s de otimização por instância. Cada execução usou uma thread, semente 0, a mesma redução de candidatos e nenhum warm start. O tempo total inclui construção, otimização e extração. Os tempos representam uma medição por método e instância.
+
+| n / semente | Gurobi: status / baús / LB / gap / tempo | SCIP: status / baús / LB / gap / tempo |
+|---|---|---|
+| 50 / 11 | Ótimo / 14 / 14 / 0.00% / 0.095 s | Ótimo / 14 / 14 / 0.00% / 0.154 s |
+| 50 / 22 | Ótimo / 16 / 16 / 0.00% / 0.073 s | Ótimo / 16 / 16 / 0.00% / 0.171 s |
+| 50 / 33 | Ótimo / 17 / 17 / 0.00% / 0.087 s | Ótimo / 17 / 17 / 0.00% / 0.147 s |
+| 100 / 11 | Ótimo / 29 / 29 / 0.00% / 0.552 s | Ótimo / 29 / 29 / 0.00% / 1.854 s |
+| 100 / 22 | Ótimo / 29 / 29 / 0.00% / 0.588 s | Ótimo / 29 / 29 / 0.00% / 1.735 s |
+| 100 / 33 | Ótimo / 31 / 31 / 0.00% / 0.616 s | Ótimo / 31 / 31 / 0.00% / 1.974 s |
+| 200 / 11 | Ótimo / 57 / 57 / 0.00% / 3.600 s | Ótimo / 57 / 57 / 0.00% / 20.518 s |
+| 200 / 22 | Ótimo / 59 / 59 / 0.00% / 4.590 s | Ótimo / 59 / 59 / 0.00% / 22.002 s |
+| 200 / 33 | Ótimo / 62 / 62 / 0.00% / 4.479 s | Factível / 63 / 62 / 1.59% / 60.518 s |
+
+Nesta rodada, Gurobi certificou 9 ótimos e SCIP certificou 8. Os valores objetivos coincidiram nos 8 casos com ótimo certificado por ambos.
+Gurobi registrou menor tempo total em 8 dos 8 casos com ótimo certificado pelos dois solvers. A comparação descreve esta rodada e esta família de instâncias.
+Em 200/33, os resultados foram Gurobi Ótimo / 62 / 62 / 0.00% / 4.479 s e SCIP Factível / 63 / 62 / 1.59% / 60.518 s.
+
+As 18 alocações completas passaram pela validação independente. Os logs, saídas e hashes das instâncias estão em results/comparacao_academica_60s.
 
 ## 4. Método de Solução Alternativo
 
 ### 4.1 FFD adaptado
 
-A escolha deriva da simplicidade e rapidez do FFD clássico [2], adaptado para as mesmas regras dos solvers. Primeiro ordenar os itens por tamanho decrescente, com desempate pela posição original. Para cada item, percorrer baús abertos na ordem de abertura, verificando carga e incompatibilidade com todos os ocupantes. Usar o primeiro factível. Se nenhum servir, abrir o maior baú disponível que comporte o item; desempatar pela posição na entrada. Se nenhum puder abrir, retornar heuristic_failed e nenhuma solução parcial como limite superior.
+A escolha deriva da simplicidade e rapidez do FFD clássico (Dósa, 2007), adaptado para as mesmas regras dos solvers. O FFD é uma heurística construtiva. Parte de uma alocação vazia e decide onde colocar cada item. Como extensão de busca local, seria possível tentar esvaziar um baú movendo seus itens para outros recipientes e validando capacidade e conflitos. A busca tabu seria outra extensão possível para explorar soluções além de ótimos locais. Os experimentos deste relatório avaliam o FFD adaptado. Primeiro ordenar os itens por tamanho decrescente, com desempate pela posição original. Para cada item, percorrer baús abertos na ordem de abertura, verificando carga e incompatibilidade com todos os ocupantes. Usar o primeiro factível. Se nenhum servir, abrir o maior baú disponível que comporte o item; desempatar pela posição na entrada. Se nenhum puder abrir, retornar heuristic_failed e nenhuma solução parcial como limite superior.
 
-Abrir os maiores primeiro evita consumir muitos recipientes pequenos, mas não garante êxito com inventário finito. Exemplo: itens [4,3,3] e baús [6,4], sem conflitos. FFD coloca 4 no baú 6 e 3 no baú 4, restando um 3 sem lugar. Existe solução com [3,3] no baú 6 e [4] no baú 4. Portanto falha gulosa não prova infactibilidade. Em baús uniformes de 10, [6,5,3,2,2,2] leva FFD a três recipientes, embora [6,2,2] e [5,3,2] provem ótimo dois.
+Abrir os maiores primeiro evita consumir muitos recipientes pequenos, mas não garante êxito com inventário finito. Exemplo: itens [4,3,3] e baús [6,4], sem conflitos. FFD coloca 4 no baú 6 e 3 no baú 4, restando um 3 sem lugar. Existe solução com os dois itens de tamanho 3 no baú de capacidade 6 e o item de tamanho 4 no baú de capacidade 4. Portanto falha gulosa não prova infactibilidade. Em baús uniformes de 10, [6,5,3,2,2,2] leva FFD a três recipientes, embora [6,2,2] e [5,3,2] provem ótimo dois.
 
 Na implementação direta, ordenar custa O(n log n + m log m). As varreduras de baús e seus ocupantes totalizam O(n²+n*m) no pior caso, usando consulta de conflitos em conjunto hash. A preparação de E por categorias custa O(n²) e ocorre na leitura, antes da cronometragem dos algoritmos. Memória adicional é O(n+m+|E|). Não se atribui à variante o bound 11/9 do FFD clássico.
 
 ### 4.2 Qualidade e tempo observados
 
-FFD produziu soluções válidas nas 12 instâncias. A comparação abaixo usa ótimo provado de SCIP (piloto até 100 itens; execução complementar quando disponível para 200). Quando não há ótimo, a referência é apenas o LB de volume. Excesso ao ótimo = 100*(H-OPT)/OPT; distância ao LB = 100*(H-LB)/LB. Estes números não são o gap nativo de solver.
+FFD produziu soluções válidas nas 12 instâncias. A comparação abaixo usa ótimo provado de SCIP (piloto até 100 itens; execuções de 60 s para 200, incluindo os ótimos certificados por Gurobi). Quando não há ótimo, a referência é apenas o LB de volume. Excesso ao ótimo = 100*(H-OPT)/OPT; distância ao LB = 100*(H-LB)/LB. Estes números não são o gap nativo de solver.
 
 | n / seed | FFD H | Referência | Tipo | Excesso/distância % | Tempo FFD ms |
 |---|---|---|---|---|---|
@@ -128,30 +174,28 @@ FFD produziu soluções válidas nas 12 instâncias. A comparação abaixo usa �
 | 100 / 33 | 31 | 31 | ótimo | 0.00 | 0.238 |
 | 200 / 11 | 58 | 57 | ótimo | 1.75 | 3.121 |
 | 200 / 22 | 60 | 59 | ótimo | 1.69 | 1.523 |
-| 200 / 33 | 63 | 62 | LB volume | 1.61 | 0.904 |
+| 200 / 33 | 63 | 62 | ótimo | 1.61 | 0.904 |
 
-No piloto, FFD coincide com o ótimo em seis das nove instâncias de até 100 itens. Perde um baú em 20/22, 50/11 e 100/11: excesso relativo de 20%, 7,14% e 3,45%, respectivamente. Em 200 itens, as soluções heurísticas estão um baú acima do limite de volume. Esses resultados indicam rapidez útil para interação em jogo, mas não garantem desempenho em inventários apertados ou grafos de conflito diferentes.
+No piloto, FFD coincide com o ótimo em seis das nove instâncias de até 100 itens. Perde um baú em 20/22, 50/11 e 100/11: excesso relativo de 20%, 7,14% e 3,45%, respectivamente. Nas três instâncias de 200 itens, os excessos do FFD sobre o ótimo foram de 1,75%, 1,69% e 1,61%, respectivamente. Na semente 33, a rodada acadêmica certificou o ótimo de 62 baús, frente aos 63 do FFD. Esses resultados indicam rapidez útil para interação em jogo, mas não garantem desempenho em inventários apertados ou grafos de conflito diferentes.
 
 O tempo FFD observado é inferior a 4 ms nas 12 instâncias, incluindo ordenação e empacotamento. A validação final da heurística é posterior à medida, enquanto o total dos solvers inclui extração/validação; leitura e serialização ficam fora de ambos. A diferença de escopo é explicitada para evitar falsa precisão. Uma comparação estatística exigiria repetir medições, controlar aquecimento de bibliotecas e variar classes de instâncias. Sem warm start, o solver pode não achar incumbente em 10 s, mesmo existindo uma solução gulosa imediata.
 
 ## 5. Conclusão
 
-A implementação concretiza o tema com um modelo binário coerente com as aulas, duas interfaces de solver, heurística adaptada e validação independente. No piloto, ambos os solvers concordam nos três casos de 20 itens; SCIP prova o ótimo em todos os casos de até 100. A extensão de 60 s prova dois ótimos adicionais em 200 itens e obtém uma solução factível no terceiro caso, com gap de 1,59%. A heurística é rápida e factível na família sintética usada, mas apresenta perdas conhecidas e pode falhar em outras entradas factíveis.
+A implementação concretiza o tema com um modelo binário de empacotamento, duas interfaces de solver, heurística adaptada e validação independente. No piloto, ambos os solvers concordam nos três casos de 20 itens; SCIP prova o ótimo em todos os casos de até 100. A extensão de 60 s prova dois ótimos adicionais em 200 itens e obtém uma solução factível no terceiro caso, com gap de 1,59%. A heurística é rápida e factível na família sintética usada, mas apresenta perdas conhecidas e pode falhar em outras entradas factíveis.
 
-O principal limite experimental é a licença Gurobi restrita, que impede a comparação completa em 50, 100 e 200 itens. Não se substituiu esse requisito por outro solver. A entrega contém comando para repetir o experimento em ambiente licenciado, resultados brutos, fonte do relatório e checklist de atualização. Dados sintéticos e uma só família de categorias limitam a validade externa das conclusões; o tema fictício ainda exige alinhamento com a orientação de aplicação real do enunciado.
+A rodada acadêmica de 60 s completou a comparação em 50, 100 e 200 itens. O ótimo de 62 baús certificado pelo Gurobi na semente 33 de 200 itens mostra que é possível economizar um baú em relação às soluções factíveis do SCIP e do FFD nessa instância. Os dados sintéticos, uma única família de conflitos por categoria e uma medição por método e instância limitam a generalização.
 
 O aprendizado central é distinguir formulação de algoritmo, solução factível de prova de ótimo, falha gulosa de infactibilidade e bound global de relaxação inicial. A redução segura de candidatos mostra como explorar dominância sem alterar o problema. Como evolução, propõem-se warm start igual nos dois solvers, variáveis de presença de categoria para reduzir restrições, estoques mais apertados, conflitos individuais aleatórios e dados de uma aplicação validada. Recursos geométricos ou tipos de baú exigiriam rever a prova de redução.
 
 ### Referências
 
-[1] A. E. F. Muritiba, M. Iori, E. Malaguti e P. Toth, “Algorithms for the Bin Packing Problem with Conflicts,” INFORMS Journal on Computing, vol. 22, no. 3, pp. 401-415, 2010. DOI: 10.1287/ijoc.1090.0355. Consulta de metadados e resumo, 04 nov. 2026.
+BACCI, T.; NICOLOSO, S. **On the benchmark instances for the Bin Packing with Conflicts**. [S. l.]: arXiv, 2017. Preprint arXiv:1706.03526. Disponível em: https://arxiv.org/abs/1706.03526. Acesso em: 30 nov. 2026.
 
-[2] G. Dósa, “The Tight Bound of First Fit Decreasing Bin-Packing Algorithm Is FFD(I) <= 11/9 OPT(I) + 6/9,” LNCS 4614, pp. 1-11, 2007. DOI: 10.1007/978-3-540-74450-4_1. Consulta de resumo e metadados, 04 nov. 2026; não se reproduz a prova integral.
+DÓSA, G. The tight bound of first fit decreasing bin-packing algorithm is FFD(I) ≤ 11/9 OPT(I) + 6/9. In: CHEN, B.; PATERSON, M.; ZHANG, G. (ed.). **Combinatorics, Algorithms, Probabilistic and Experimental Methodologies**. Berlin: Springer, 2007. p. 1–11. (Lecture Notes in Computer Science, v. 4614). DOI: 10.1007/978-3-540-74450-4_1.
 
-[3] T. Bacci e S. Nicoloso, “On the benchmark instances for the Bin Packing with Conflicts,” arXiv:1706.03526v3, 2017. https://arxiv.org/abs/1706.03526v3. Consulta de resumo e metadados, 04 nov. 2026.
+FERNANDES MURITIBA, A. E.; IORI, M.; MALAGUTI, E.; TOTH, P. Algorithms for the bin packing problem with conflicts. **INFORMS Journal on Computing**, [S. l.], v. 22, n. 3, p. 401–415, 2010. DOI: 10.1287/ijoc.1090.0355.
 
-[4] Gurobi Optimization, “Python Model Class Reference” e “Model Attributes,” documentação oficial do Gurobi Optimizer. https://docs.gurobi.com/projects/optimizer/en/current/reference/python/model.html e https://docs.gurobi.com/projects/optimizer/en/current/reference/attributes/model.html. Acesso: 04 nov. 2026. Versão executada: 13.0.3.
+GUROBI OPTIMIZATION. **Python Model Class Reference**. [S. l.]: Gurobi Optimization, [2026]. Disponível em: https://docs.gurobi.com/projects/optimizer/en/current/reference/python/model.html. Acesso em: 30 nov. 2026.
 
-[5] PySCIPOpt, “Model API” e “Introduction: Model Object,” documentação oficial. https://pyscipopt.readthedocs.io/en/stable/api/model.html e https://pyscipopt.readthedocs.io/en/stable/tutorials/model.html. Acesso: 04 nov. 2026. Versão executada: 6.3.0.
-
-[6] SME 0110 - Programação Matemática, “Projeto de Otimização: O Problema do Empacotamento,” 2026, pp. 1-4; materiais de aula fornecidos em Archive.zip. Cópias preservadas em enunciado/ e contexto/. Repositório de apoio: https://github.com/caue-paiva/prog-mat, commit a2943f1ea499052a24b09e428c8ccc51956a7124, consultado em 04 nov. 2026.
+PYSCIPOPT. **Model API**. [S. l.]: PySCIPOpt, [2026]. Disponível em: https://pyscipopt.readthedocs.io/en/stable/api/model.html. Acesso em: 30 nov. 2026.

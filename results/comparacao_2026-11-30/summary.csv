@@ -1,0 +1,19 @@
+instance_id,n,method,status,raw_status,objective,lower_bound,gap_percent,native_gap,build_seconds,optimization_seconds,total_seconds,validated,input_sha256,error
+game_n100_s11,100,gurobi,unavailable,,,,,,0.1652624000000742,,0.16905520000000251,False,a999ba33c087012783bdf3fb11d665af844f489fff12c01dd65ddbb7539a6165,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n100_s11,100,scip,optimal,optimal,29,29.0,0.0,0.0,0.23496890000001258,2.0,1.926202400000193,True,a999ba33c087012783bdf3fb11d665af844f489fff12c01dd65ddbb7539a6165,
+game_n100_s22,100,gurobi,unavailable,,,,,,0.16286300000001575,,0.16828959999998006,False,f44ce5ba2edf7ec5b1000c4f450369d3961d199c8e3b958b9576bb987c471d37,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n100_s22,100,scip,optimal,optimal,29,29.0,0.0,0.0,0.12772279999990133,1.0,1.5285275999999612,True,f44ce5ba2edf7ec5b1000c4f450369d3961d199c8e3b958b9576bb987c471d37,
+game_n100_s33,100,gurobi,unavailable,,,,,,0.18958819999988918,,0.19471569999996063,False,5c610480e60cf853135e135efa67159977c36ef70ba0cf28f08ab2ed039ce72a,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n100_s33,100,scip,optimal,optimal,31,31.0,0.0,0.0,0.1622450000002118,2.0,1.8571156000000428,True,5c610480e60cf853135e135efa67159977c36ef70ba0cf28f08ab2ed039ce72a,
+game_n200_s11,200,gurobi,unavailable,,,,,,1.1530952000000525,,1.1777231999999458,False,787f977b603df5b52e88c70dab9f77964e80b2be65c82f0825af18dcfa15c7d7,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n200_s11,200,scip,no_solution,timelimit,,,,,0.8957232999998723,10.0,10.709810099999913,False,787f977b603df5b52e88c70dab9f77964e80b2be65c82f0825af18dcfa15c7d7,
+game_n200_s22,200,gurobi,unavailable,,,,,,1.0864056000000346,,1.111335600000075,False,dcb3e6aefa61884deea4f31f241383c5ebe7940b857a1b5f3979eadbff83eb38,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n200_s22,200,scip,no_solution,timelimit,,,,,1.0552949999998873,10.0,10.66398509999999,False,dcb3e6aefa61884deea4f31f241383c5ebe7940b857a1b5f3979eadbff83eb38,
+game_n200_s33,200,gurobi,unavailable,,,,,,1.3024461999998493,,1.3363423999999213,False,13272be9a1869aa79ba82e01a692db5c40d65ac5f9c80ae3e841f798b38b83cb,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n200_s33,200,scip,no_solution,timelimit,,,,,1.0946338000001106,10.0,10.424088600000005,False,13272be9a1869aa79ba82e01a692db5c40d65ac5f9c80ae3e841f798b38b83cb,
+game_n50_s11,50,gurobi,unavailable,,,,,,0.031209200000148485,,0.032247000000097614,False,1cdbcadb98bfb7cfa8c1162b9e4a87ae9fb59dd6dfc288bfeb8222facf831bb1,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n50_s11,50,scip,optimal,optimal,14,14.0,0.0,0.0,0.027557699999988472,0.0,0.1621847000001253,True,1cdbcadb98bfb7cfa8c1162b9e4a87ae9fb59dd6dfc288bfeb8222facf831bb1,
+game_n50_s22,50,gurobi,unavailable,,,,,,0.025430400000004738,,0.026231400000142457,False,f0f994d566a5b464ac860a785ad02308af03e91d6868b608306e8e71e4f06f81,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n50_s22,50,scip,optimal,optimal,16,16.0,0.0,0.0,0.023787699999957113,0.0,0.12584370000013223,True,f0f994d566a5b464ac860a785ad02308af03e91d6868b608306e8e71e4f06f81,
+game_n50_s33,50,gurobi,unavailable,,,,,,0.04275939999979528,,0.04408399999988433,False,2f00bee38b2eaddb7b97f032728b34e4f1b69c917f103d23c2a4de4ea5965ff3,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information
+game_n50_s33,50,scip,optimal,optimal,17,17.0,0.0,0.0,0.030496500000026572,0.0,0.14209699999992154,True,2f00bee38b2eaddb7b97f032728b34e4f1b69c917f103d23c2a4de4ea5965ff3,

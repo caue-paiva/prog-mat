@@ -11,7 +11,8 @@ Implementação Python de Bin Packing com capacidades heterogêneas e conflitos.
 - `projeto/APRESENTACOES.md`: roteiros das duas apresentações.
 - `src/survival_packing/`: implementação; `tests/`: testes independentes.
 - `instances/`: 12 entradas sintéticas (20, 50, 100, 200 itens; sementes 11, 22, 33).
-- `results/pilot/`: saídas JSON, logs, ambiente e tabela CSV, sem estimativas inventadas.
+- `results/pilot/`: execução original, incluindo a comparação dos solvers em 20 itens.
+- `results/comparacao_academica_60s/`: comparação entre Gurobi e SCIP em 50, 100 e 200 itens, com resultados, logs, ambiente e CSV.
 
 ## Instalação
 
@@ -37,8 +38,8 @@ survival-packing solve instances/game_n20_s11.json --method gurobi --time-limit 
 survival-packing validate instances/game_n20_s11.json results/local_scip.json
 # Reproduzir o piloto sem sobrescrever os resultados entregues:
 survival-packing benchmark --instances instances --out results/reproduction --time-limit 10
-# Após habilitar licença Gurobi suficiente, comparação mais longa:
-survival-packing benchmark --instances instances --out results/final_300s --time-limit 300
+# Rodar um novo benchmark de 60 s com licença acadêmica ativa:
+survival-packing benchmark --instances instances --out results/reproducao_60s --methods gurobi scip --time-limit 60
 ```
 
 Alternativa sem instalar o pacote: `PYTHONPATH=src python -m survival_packing.cli ...` (Linux/macOS). `--no-reduction` mantém todo o inventário nos modelos e permite aferir a redução; não comparar seu tempo diretamente com uma execução reduzida sem identificar a diferença.
@@ -61,4 +62,4 @@ python report/build_report.py
 python scripts/package.py
 ```
 
-update_source.py recompõe o relatório com results/pilot e results/extended. Para outra rodada, adaptar os caminhos e revisar a análise narrativa antes de gerar o PDF. A fonte Markdown também pode ser editada diretamente; nesse caso não execute update_source.py, que a sobrescreve. Não apresentar o piloto como comparação completa quando Gurobi registrar restrição de licença. O pacote final inclui código, dados e relatório; nenhum envio ao e-disciplinas ou alteração remota do GitHub é realizado por esses comandos.
+update_source.py recompõe o relatório com results/pilot e results/extended. Para outra rodada, adaptar os caminhos e revisar a análise narrativa antes de gerar o PDF. A fonte Markdown também pode ser editada diretamente; nesse caso não execute update_source.py, que a sobrescreve. O relatório incorpora também a rodada com licença acadêmica. Para preservar a análise da rodada de 60 s, edite a fonte Markdown antes de reconstruir o PDF. O pacote final inclui código, dados e relatório; nenhum envio ao e-disciplinas ou alteração remota do GitHub é realizado por esses comandos.

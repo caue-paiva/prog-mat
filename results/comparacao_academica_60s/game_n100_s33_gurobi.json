@@ -1,0 +1,314 @@
+{
+  "instance_id": "game_n100_s33",
+  "method": "gurobi",
+  "status": "optimal",
+  "raw_status": 2,
+  "objective": 31,
+  "bins": [
+    {
+      "chest_id": "b000",
+      "items": [
+        "i097",
+        "i099"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b001",
+      "items": [
+        "i094",
+        "i095",
+        "i096",
+        "i098"
+      ],
+      "load": 18
+    },
+    {
+      "chest_id": "b002",
+      "items": [
+        "i087",
+        "i091",
+        "i092",
+        "i093"
+      ],
+      "load": 18
+    },
+    {
+      "chest_id": "b003",
+      "items": [
+        "i084",
+        "i088",
+        "i089",
+        "i090"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b004",
+      "items": [
+        "i077",
+        "i080",
+        "i081",
+        "i082"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b005",
+      "items": [
+        "i070",
+        "i071",
+        "i076",
+        "i078",
+        "i085"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b006",
+      "items": [
+        "i066",
+        "i067",
+        "i069",
+        "i074"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b007",
+      "items": [
+        "i065",
+        "i068",
+        "i073"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b008",
+      "items": [
+        "i059",
+        "i062",
+        "i064"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b009",
+      "items": [
+        "i056",
+        "i057",
+        "i058",
+        "i086"
+      ],
+      "load": 20
+    },
+    {
+      "chest_id": "b010",
+      "items": [
+        "i053",
+        "i055",
+        "i075"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b011",
+      "items": [
+        "i050",
+        "i061"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b012",
+      "items": [
+        "i049",
+        "i051"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b013",
+      "items": [
+        "i045",
+        "i048",
+        "i052"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b014",
+      "items": [
+        "i042",
+        "i043",
+        "i079"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b015",
+      "items": [
+        "i040",
+        "i047",
+        "i083"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b016",
+      "items": [
+        "i039",
+        "i041",
+        "i063"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b017",
+      "items": [
+        "i037",
+        "i038",
+        "i046"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b018",
+      "items": [
+        "i030",
+        "i036",
+        "i060"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b019",
+      "items": [
+        "i026",
+        "i034",
+        "i054"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b020",
+      "items": [
+        "i024",
+        "i029"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b021",
+      "items": [
+        "i021",
+        "i025",
+        "i032",
+        "i044",
+        "i072"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b022",
+      "items": [
+        "i020",
+        "i022",
+        "i031",
+        "i033"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b023",
+      "items": [
+        "i014",
+        "i019"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b024",
+      "items": [
+        "i012",
+        "i017",
+        "i027"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b025",
+      "items": [
+        "i010",
+        "i015",
+        "i028"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b026",
+      "items": [
+        "i007",
+        "i009"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b027",
+      "items": [
+        "i006",
+        "i013",
+        "i035"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b028",
+      "items": [
+        "i005",
+        "i008",
+        "i011",
+        "i018",
+        "i023"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b029",
+      "items": [
+        "i002",
+        "i003",
+        "i016"
+      ],
+      "load": 15
+    },
+    {
+      "chest_id": "b030",
+      "items": [
+        "i000",
+        "i001",
+        "i004"
+      ],
+      "load": 10
+    }
+  ],
+  "lower_bound": 31.0,
+  "native_gap": 0.0,
+  "gap_percent": 0.0,
+  "build_seconds": 0.2063101999999617,
+  "optimization_seconds": 0.4010000228881836,
+  "total_seconds": 0.615648100000044,
+  "validated": true,
+  "parameters": {
+    "time_limit": 60.0,
+    "threads": 1,
+    "seed": 0,
+    "mip_gap": 0,
+    "reduce_candidates": true,
+    "warm_start": false
+  },
+  "version": "13.0.3",
+  "candidate_chests": 31,
+  "n": 100,
+  "input_sha256": "5c610480e60cf853135e135efa67159977c36ef70ba0cf28f08ab2ed039ce72a"
+}

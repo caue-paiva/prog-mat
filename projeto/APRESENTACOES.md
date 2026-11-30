@@ -2,7 +2,7 @@
 
 ## Apresentação 1 - 11/11/2026, Aula 21
 
-Duração não informada: adaptar os blocos ao tempo concedido. Não presumir que este roteiro substitui apresentações efetivamente realizadas.
+O Grupo 7 realizou a primeira apresentação. Os [slides apresentados](../contexto/pdfs/Apresenta%C3%A7%C3%A3o%201%20-%20ProgMat.pdf) foram preservados. A capa dos slides indica 16/11/2026; o título acima registra a data prevista no roteiro.
 
 1. Problema e motivação: todos os recursos devem entrar; minimizar baús; cenário fictício, UA, inventário finito e matriz de conflitos.
 2. Exemplo de 20 itens: abrir `instances/game_n20_s22.json`. Mostrar diferença entre seleção de mochila e empacotamento obrigatório.
@@ -18,11 +18,13 @@ survival-packing validate instances/game_n20_s22.json results/apresentacao_scip.
 
 Backup: JSON já executado em `results/pilot/game_n20_s22_scip.json`, com alocação completa, cargas e tempos. Se a demonstração ao vivo falhar, identificar o backup como execução anterior.
 
-## Apresentação 2 - data a confirmar
+## Apresentação 2 - 09/12/2026, Aula 29
+
+Tema: método de solução heurístico ou meta-heurístico. O grupo demonstra o FFD adaptado.
 
 1. Recapitular problema, hipóteses e alterações desde a primeira apresentação.
 2. Demonstrar FFD adaptado, política de abertura e verificação de compatibilidade.
-3. Apresentar protocolo experimental e tabelas do relatório, com bloqueios de licença claramente identificados.
+3. Apresentar o protocolo experimental e comparar FFD, Gurobi e SCIP. Usar a rodada com licença acadêmica para 50, 100 e 200 itens e explicar a diferença entre solução factível e ótimo certificado.
 4. Mostrar caso FFD subótimo e caso de falha gulosa factível: pesos [4,3,3], capacidades [6,4]. FFD abre 6 para 4, depois 4 para 3 e falha; ótimo põe [3,3] no baú 6 e [4] no baú 4.
 5. Comparar tempo, qualidade e limites, sem generalizar o bound clássico de FFD para esta variante.
 6. Conclusões, limitações e trabalhos futuros: warm start comum aos dois solvers, formulação por categorias, inventários mais apertados e dados de uma aplicação validada.

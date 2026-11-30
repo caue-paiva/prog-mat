@@ -1,0 +1,16 @@
+
+Gurobi 13.0.3 (win64) logging started Mon Nov 30 09:44:00 2026
+
+Set parameter LogFile to value "C:\Users\letic\Documents\Codex\2026-11-30\https-github-com-caue-paiva-prog\work\comparacao_2026-11-30\game_n100_s11_gurobi.log"
+Gurobi Optimizer version 13.0.3 build v13.0.3rc0 (win64 - Windows 11+.0 (26200.2))
+
+CPU model: AMD Ryzen 7 7800X3D 8-Core Processor, instruction set [SSE2|AVX|AVX2|AVX512]
+Thread count: 8 physical cores, 16 logical processors, using up to 1 threads
+
+Non-default parameters:
+TimeLimit  10
+MIPGap  0
+MIPGapAbs  0
+LogToConsole  0
+Threads  1
+

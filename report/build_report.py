@@ -1,8 +1,15 @@
 """Renderiza relatorio.md como um relatório acadêmico em PDF."""
+from base64 import b64encode
+from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
 import re
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, unescape
 
+import numpy as np
+from matplotlib.font_manager import FontProperties
+from matplotlib.mathtext import MathTextParser
+from PIL import Image
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
@@ -17,6 +24,8 @@ ROOT = Path(__file__).resolve().parent
 LEFT = TOP = 3 * cm
 RIGHT = BOTTOM = 2 * cm
 CONTENT_WIDTH = A4[0] - LEFT - RIGHT - 12
+MATH_DPI = 360
+MATH_PARSER = MathTextParser('agg')
 
 BODY = ParagraphStyle(
     'Body', fontName='Times-Roman', fontSize=12, leading=18,
@@ -44,10 +53,36 @@ REFERENCE = ParagraphStyle(
 )
 CELL = ParagraphStyle('Cell', fontName='Times-Roman', fontSize=9, leading=11)
 CELL_HEADER = ParagraphStyle('CellHeader', parent=CELL, fontName='Times-Bold')
+DISPLAY = ParagraphStyle(
+    'Display', parent=BODY, fontSize=14, alignment=TA_CENTER, firstLineIndent=0,
+    spaceBefore=4, spaceAfter=8,
+)
+
+
+@lru_cache(maxsize=256)
+def math_image(expression, font_size):
+    font = FontProperties(size=font_size, math_fontfamily='stix')
+    parsed = MATH_PARSER.parse(f'${expression}$', dpi=MATH_DPI, prop=font)
+    mask = Image.fromarray(np.asarray(parsed.image))
+    image = Image.new('RGBA', mask.size)
+    image.putalpha(mask)
+    with BytesIO() as png:
+        image.save(png, format='PNG')
+        data = b64encode(png.getvalue()).decode('ascii')
+    points = 72 / MATH_DPI
+    return (
+        f'<img src="data:image/png;base64,{data}" width="{mask.width * points:g}" '
+        f'height="{mask.height * points:g}" valign="{-parsed.depth * points:g}"/>'
+    )
 
 
 def paragraph(text, style):
     text = re.sub(r'\*\*(.*?)\*\*', r'<b>\1</b>', escape(text))
+    if '$' in text:
+        text = re.sub(r'\$([^$]+)\$', lambda match: math_image(unescape(match[1]), style.fontSize), text)
+        result = Paragraph(text, style)
+        result.autoLeading = 'max'
+        return result
     return Paragraph(text, style)
 
 
@@ -129,6 +164,11 @@ def build():
             break
         elif line.startswith('### '):
             story.append(paragraph(line[4:], SUBHEADING))
+        elif line == '$$':
+            expression = next(body)
+            if next(body) != '$$':
+                raise ValueError('Equação sem delimitador de fechamento')
+            story.append(paragraph(f'${expression}$', DISPLAY))
         else:
             story.append(paragraph(line, BODY))
         line = next(body, None)

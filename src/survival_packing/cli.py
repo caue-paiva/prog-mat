@@ -6,7 +6,7 @@ import json
 import os
 import platform
 from pathlib import Path
-from .data import read, dump
+from .data import dump, parse, read
 from .generate import suite
 from .heuristic import ffd
 from .exact import solve
@@ -14,7 +14,9 @@ from .validation import validate
 
 
 def run(instance, method, args, log=None):
-    return ffd(instance) if method == 'ffd' else solve(instance,method,args.time_limit,not args.no_reduction,log)
+    if method == 'ffd':
+        return ffd(instance)
+    return solve(instance, method, args.time_limit, not args.no_reduction, log)
 
 
 def metadata(args):
@@ -33,57 +35,75 @@ def metadata(args):
 
 
 def main():
-    p = argparse.ArgumentParser(description='Bin packing com capacidades heterogêneas e conflitos')
-    sub = p.add_subparsers(dest='command',required=True)
-    g=sub.add_parser('generate'); g.add_argument('--out',default='instances')
-    for name in ['solve','benchmark']:
-        s=sub.add_parser(name)
-        s.add_argument('--time-limit',type=float,default=10)
-        s.add_argument('--no-reduction',action='store_true')
-        s.add_argument('--out',required=True)
+    parser = argparse.ArgumentParser(description='Bin packing com capacidades heterogêneas e conflitos')
+    commands = parser.add_subparsers(dest='command', required=True)
+    methods = ['ffd', 'scip', 'gurobi']
+
+    generator = commands.add_parser('generate')
+    generator.add_argument('--out', default='instances')
+    for name in ('solve', 'benchmark'):
+        command = commands.add_parser(name)
+        command.add_argument('--time-limit', type=float, default=10)
+        command.add_argument('--no-reduction', action='store_true')
+        command.add_argument('--out', required=True)
         if name == 'solve':
-            s.add_argument('instance');s.add_argument('--method',choices=['ffd','scip','gurobi'],required=True)
+            command.add_argument('instance')
+            command.add_argument('--method', choices=methods, required=True)
         else:
-            s.add_argument('--instances',default='instances')
-            s.add_argument('--methods',nargs='+',choices=['ffd','scip','gurobi'],default=['ffd','scip','gurobi'])
-    v=sub.add_parser('validate');v.add_argument('instance');v.add_argument('result')
-    args=p.parse_args()
+            command.add_argument('--instances', default='instances')
+            command.add_argument('--methods', nargs='+', choices=methods, default=methods)
+
+    validator = commands.add_parser('validate')
+    validator.add_argument('instance')
+    validator.add_argument('result')
+    args = parser.parse_args()
+
     if args.command == 'generate':
         suite(args.out)
     elif args.command == 'validate':
-        validate(read(args.instance),json.loads(Path(args.result).read_text()))
+        result = json.loads(Path(args.result).read_text(encoding='utf-8'))
+        validate(read(args.instance), result)
         print('Solução válida')
     elif args.command == 'solve':
-        Path(args.out).parent.mkdir(parents=True,exist_ok=True)
-        r=run(read(args.instance),args.method,args,str(Path(args.out).with_suffix('.log')))
-        dump(r,args.out)
-        print(r['status'],r['objective'])
-        if r['status'] in ('error','unavailable'):
+        output = Path(args.out)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        result = run(read(args.instance), args.method, args, str(output.with_suffix('.log')))
+        dump(result, output)
+        print(result['status'], result['objective'])
+        if result['status'] in ('error', 'unavailable'):
             raise SystemExit(2)
     else:
-        out=Path(args.out)
+        out = Path(args.out)
         if out.exists() and any(out.iterdir()):
-            p.error('Use diretório de saída vazio para preservar resultados anteriores')
-        out.mkdir(parents=True,exist_ok=True)
-        paths=sorted(Path(args.instances).glob('*.json'))
+            parser.error('Use diretório de saída vazio para preservar resultados anteriores')
+        paths = sorted(Path(args.instances).glob('*.json'))
         if not paths:
-            p.error('Nenhuma instância encontrada')
-        dump(metadata(args),out/'environment.json')
-        records=[]
-        for path in paths:
-            instance=read(path)
-            for method in args.methods:
-                name=f'{path.stem}_{method}'
-                r=run(instance,method,args,str(out/(name+'.log')))
-                r.update(n=len(instance.items),input_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-                dump(r,out/(name+'.json'))
-                records.append(r)
-                print(name,r['status'],r['objective'],flush=True)
-                fields=['instance_id','n','method','status','raw_status','objective','lower_bound','gap_percent',
-                        'native_gap','build_seconds','optimization_seconds','total_seconds','validated','input_sha256','error']
-                with (out/'summary.csv').open('w',newline='') as f:
-                    writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(records)
-        if any(r['status']=='error' for r in records):
+            parser.error('Nenhuma instância encontrada')
+        out.mkdir(parents=True, exist_ok=True)
+        dump(metadata(args), out / 'environment.json')
+        fields = [
+            'instance_id', 'n', 'method', 'status', 'raw_status', 'objective',
+            'lower_bound', 'gap_percent', 'native_gap', 'build_seconds',
+            'optimization_seconds', 'total_seconds', 'validated', 'input_sha256', 'error',
+        ]
+        has_errors = False
+        with (out / 'summary.csv').open('w', newline='', encoding='utf-8') as summary:
+            writer = csv.DictWriter(summary, fieldnames=fields, extrasaction='ignore')
+            writer.writeheader()
+            for path in paths:
+                source = path.read_bytes()
+                instance = parse(json.loads(source.decode('utf-8')))
+                digest = hashlib.sha256(source).hexdigest()
+                for method in args.methods:
+                    name = f'{path.stem}_{method}'
+                    result = run(instance, method, args, str(out / f'{name}.log'))
+                    result.update(n=len(instance.items), input_sha256=digest)
+                    dump(result, out / f'{name}.json')
+                    writer.writerow(result)
+                    summary.flush()
+                    print(name, result['status'], result['objective'], flush=True)
+                    has_errors |= result['status'] == 'error'
+        if has_errors:
             raise SystemExit(2)
 
 

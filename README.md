@@ -46,20 +46,25 @@ Alternativa sem instalar o pacote: `PYTHONPATH=src python -m survival_packing.cl
 
 `generate --out instances` recria os dados determinísticos. Faça isso em outra pasta se tiver editado as instâncias. `benchmark` recusa diretório de saída não vazio e grava cada resultado imediatamente. A ordem das instâncias é lexicográfica, fixa. Uma medição por instância/método; as três sementes representam instâncias diferentes, não repetições do mesmo tempo. O piloto não é um estudo estatístico de desempenho.
 
+## Código e material da disciplina
+
+- `exact.py` usa as variáveis binárias de alocação `x[i, j]` e de uso `y[j]` do Bin Packing da Aula 05. O vínculo entre carga e uso do baú segue a ideia de ativação da Aula 06. Gurobi e SCIP recebem a mesma formulação, incluindo os pares incompatíveis.
+- `heuristic.py` segue a ordem do slide 3 da Apresentação 2. Ordena os itens do maior para o menor, tenta o primeiro baú já aberto que aceite o item e, se necessário, abre o maior baú ainda disponível.
+- `validation.py` confere a alocação a partir dos itens e baús da instância. As métricas em `results/` registram as rodadas usadas nos slides e no relatório, com os respectivos ambientes e limites de tempo.
+
 ## Dados e resultados
 
 Ver `instances/game_n20_s11.json` como exemplo completo. `items` tem `id`, `size` inteiro positivo em UA, `category`; `chests` tem `id`, `capacity`; regras simétricas em `incompatible_categories`, ou conflitos adicionais de IDs em `conflicts`. O estoque é finito. Ausência de regra significa compatibilidade. Capacidades e tamanhos inteiros até 10^9; dados fracionários devem ser escalados antes da leitura. Unidades geométricas não são modeladas.
 
 JSON de saída: status, objetivo, alocações, cargas, bound global, gap nativo (fração), gap comum (porcentagem), tempos, parâmetros, versão e flag de validação. `objective: null` não equivale a zero. O campo `raw_status` preserva a causa de término. `feasible` pode vir de limite de tempo; `no_solution` não prova infactibilidade. `heuristic_failed` significa que a heurística não produziu alocação completa. Para resultados sem solução não execute `validate`.
 
-O tempo total mede algoritmo, construção, otimização e extração/validação dos solvers, sem leitura do JSON, gravação de logs externos à API e serialização da saída. A medida FFD cobre ordenação e empacotamento; sua validação final é posterior à medida. Essa diferença é explicitada no relatório e não afeta a comparação por ordens de grandeza. O limite de 10 s refere-se somente à otimização, não ao tempo total.
+O tempo total dos solvers inclui construção, otimização, extração e validação da solução. No FFD, a medida cobre a ordenação, o empacotamento e o cálculo do limite inferior por volume. A validação final fica fora da medida do FFD. Os limites de 10 e 60 segundos se aplicam à etapa de otimização dos solvers.
 
 ## Relatório e pacote
 
 ```bash
-python report/update_source.py
 python report/build_report.py
 python scripts/package.py
 ```
 
-update_source.py recompõe o relatório com results/pilot e results/extended. Para outra rodada, adaptar os caminhos e revisar a análise narrativa antes de gerar o PDF. A fonte Markdown também pode ser editada diretamente; nesse caso não execute update_source.py, que a sobrescreve. O relatório incorpora também a rodada com licença acadêmica. Para preservar a análise da rodada de 60 s, edite a fonte Markdown antes de reconstruir o PDF. O pacote final inclui código, dados e relatório; nenhum envio ao e-disciplinas ou alteração remota do GitHub é realizado por esses comandos.
+O PDF é gerado a partir de `report/relatorio.md`, que inclui a análise da rodada com licença acadêmica. `report/update_source.py` é o gerador histórico do piloto e da extensão, e sobrescreve esse Markdown. O pacote final inclui código, dados e relatório.

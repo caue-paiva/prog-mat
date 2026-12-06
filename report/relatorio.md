@@ -70,28 +70,9 @@ São 12 instâncias: $n\in\{20,50,100,200\}$ e sementes em $\{11,22,33\}$. Taman
 
 ### 3.2 Resultados do piloto
 
-A tabela mostra objetivo e tempo total em segundos. Ótimos dos solvers têm gap comum de 0%. O traço significa objetivo inexistente. T = limite de tempo sem incumbente; L = indisponível por licença. A coluna FFD é solução factível, sem alegação geral de ótimo.
+No piloto, com limite de 10 s de otimização, o SCIP certificou os nove ótimos das instâncias de até 100 itens. O Gurobi certificou os mesmos ótimos nas três instâncias de 20 itens. Nos tamanhos maiores, a licença restrita interrompeu o Gurobi antes da otimização, com erro 10010. Em 200 itens, o SCIP atingiu o limite sem solução inteira nem limitante global finito registrado. O FFD encontrou uma alocação completa para cada uma dessas instâncias.
 
-| $n$ / seed | FFD: baús | SCIP: baús / status | SCIP: total s | Gurobi: baús / status | Gurobi: total s |
-|---|---|---|---|---|---|
-| 20 / 11 | 8 | 8 / ótimo | 0.0328 | 8 / ótimo | 0.0131 |
-| 20 / 22 | 6 | 5 / ótimo | 0.0197 | 5 / ótimo | 0.0117 |
-| 20 / 33 | 7 | 7 / ótimo | 0.0311 | 7 / ótimo | 0.0134 |
-| 50 / 11 | 15 | 14 / ótimo | 0.1907 | - / L | 0.0396 |
-| 50 / 22 | 16 | 16 / ótimo | 0.1911 | - / L | 0.0286 |
-| 50 / 33 | 17 | 17 / ótimo | 0.2065 | - / L | 0.0519 |
-| 100 / 11 | 30 | 29 / ótimo | 2.8015 | - / L | 0.1776 |
-| 100 / 22 | 29 | 29 / ótimo | 1.9539 | - / L | 0.1887 |
-| 100 / 33 | 31 | 31 / ótimo | 2.7787 | - / L | 0.2926 |
-| 200 / 11 | 58 | - / T | 11.3700 | - / L | 1.4463 |
-| 200 / 22 | 60 | - / T | 11.2809 | - / L | 1.2946 |
-| 200 / 33 | 63 | - / T | 11.7442 | - / L | 1.4839 |
-
-SCIP provou o ótimo nas nove instâncias com até 100 itens. Gurobi provou os mesmos objetivos nas três instâncias de 20 itens. Em 50, 100 e 200 itens, Gurobi encerrou com erro de licença 10010, “Model too large for size-limited license”. Esses tempos medem preparação e falha, não desempenho de otimização; não entram em uma classificação de rapidez. A comparação do piloto entre os solvers cobre o subconjunto de 20 itens, no qual Gurobi apresentou menores tempos nesta execução única. Não se conclui superioridade geral.
-
-Em 200 itens, SCIP encerrou o piloto com status timelimit, sem incumbente e sem bound global finito registrado. Isso não significa infactibilidade: FFD fornece uma solução completa para cada entrada. O tempo total ultrapassa 10 s porque construção e extração não estão dentro do limite de otimização. Não há gap de solver definido sem solução inteira.
-
-No caso 20/22, o FFD encontrou uma alocação de 6 baús, que dá um limitante superior independente. A relaxação na raiz registrada no log do Gurobi vale cerca de 4,9333. Como o objetivo inteiro conta baús, esse valor implica um limitante inferior de 5. Os dois solvers encontraram e certificaram uma solução de 5 baús. O gap final é de 0%, com o limitante global final igual a 5.
+Na instância de 20 itens com semente 22, o FFD usou 6 baús. A relaxação na raiz do Gurobi deu aproximadamente 4,9333, o que implica um limite inferior de 5 para o objetivo inteiro. Os dois solvers encontraram e certificaram o ótimo de 5 baús.
 
 ### 3.3 Validação e rastreabilidade
 
@@ -101,37 +82,15 @@ O verificador não consulta variáveis dos solvers: reconta IDs, cargas, pares d
 
 ### 3.4 Execução complementar de 200 itens
 
-Após a ausência de incumbentes no piloto, repetiu-se somente SCIP em 200 itens com limite de 60 s, mantendo os demais parâmetros. Esta análise é separada do piloto de 10 s e não constitui comparação temporal com os outros métodos sob o mesmo orçamento. Resultados em results/extended.
-
-| Instância | Status | Objetivo | LB global | Gap % | Tempo total s |
-|---|---|---|---|---|---|
-| game_n200_s11 | optimal | 57 | 57.0 | 0.00 | 35.749 |
-| game_n200_s22 | optimal | 59 | 59.0 | 0.00 | 34.309 |
-| game_n200_s33 | feasible | 63 | 62.0 | 1.59 | 61.421 |
-
-A rodada complementar provou os ótimos 57 e 59 nas sementes 11 e 22. Na semente 33, encontrou 63 baús e bound 62, com gap de 1,59%; o ótimo pode ser 62 ou 63. A seção 3.6 apresenta uma rodada posterior dos dois solvers com o mesmo limite de 60 s.
+Com limite de 60 s, o SCIP certificou 57 e 59 baús nas instâncias de 200 itens com sementes 11 e 22. Na semente 33, encontrou uma solução factível de 63 baús, com limite inferior de 62 e gap comum de 1,59%. O Gurobi ficou fora dessa rodada complementar. Os resultados estão em results/extended.
 
 ### 3.5 Reexecução local de 50, 100 e 200 itens
 
-Em 30/11/2026, os dois solvers foram acionados nas mesmas nove instâncias em Windows 11 com Python 3.14.3, Gurobi 13.0.3 e PySCIPOpt 6.3.0. A rodada usou uma thread, semente 0, a mesma redução de candidatos, sem warm start e limite de 10 s de otimização por instância. Os arquivos brutos, tempos e hashes estão em results/comparacao_2026-11-30. As seis alocações completas passaram pela validação independente.
-
-| $n$ / semente | SCIP status | Baús | LB global | Gap % | Total s | Gurobi status |
-|---|---|---|---|---|---|---|
-| 50 / 11 | Ótimo | 14 | 14.0 | 0.0 | 0.162 | Licença (10010) |
-| 50 / 22 | Ótimo | 16 | 16.0 | 0.0 | 0.126 | Licença (10010) |
-| 50 / 33 | Ótimo | 17 | 17.0 | 0.0 | 0.142 | Licença (10010) |
-| 100 / 11 | Ótimo | 29 | 29.0 | 0.0 | 1.926 | Licença (10010) |
-| 100 / 22 | Ótimo | 29 | 29.0 | 0.0 | 1.529 | Licença (10010) |
-| 100 / 33 | Ótimo | 31 | 31.0 | 0.0 | 1.857 | Licença (10010) |
-| 200 / 11 | Tempo limite | - | - | - | 10.710 | Licença (10010) |
-| 200 / 22 | Tempo limite | - | - | - | 10.664 | Licença (10010) |
-| 200 / 33 | Tempo limite | - | - | - | 10.424 | Licença (10010) |
-
-SCIP reproduziu os seis ótimos de 50 e 100 itens. Em 200 itens, atingiu o limite de 10 s sem incumbente nem limitante global finito. A seção 3.4 registra os resultados de 60 s obtidos no ambiente original. O Gurobi retornou erro 10010 nos nove casos antes de resolver os modelos. A seção 3.6 registra a comparação após a ativação da licença acadêmica.
+Em 30/11/2026, os dois solvers foram executados nas nove instâncias de 50, 100 e 200 itens em Windows 11, com Python 3.14.3, Gurobi 13.0.3 e PySCIPOpt 6.3.0. Mantiveram-se o limite de 10 s de otimização, uma thread, semente 0 e a mesma redução de candidatos, sem warm start. O SCIP reproduziu os seis ótimos de 50 e 100 itens e atingiu o limite sem solução inteira em 200 itens. O Gurobi retornou erro de licença nos nove casos. Os registros estão em results/comparacao_2026-11-30.
 
 ### 3.6 Comparação com a licença acadêmica
 
-A primeira apresentação mostrou os resultados do piloto. Com a licença restrita do Gurobi, a comparação com o SCIP ficou limitada às instâncias de 20 itens. Entre a apresentação e a entrega, ativamos a licença acadêmica do Gurobi e executamos os dois solvers nas mesmas nove instâncias de 50, 100 e 200 itens. O repositório e o pacote de entrega incluem o código e os resultados atualizados dessa rodada.
+Entre a apresentação do piloto e a entrega, ativamos a licença acadêmica do Gurobi e executamos os dois solvers nas mesmas nove instâncias de 50, 100 e 200 itens. O repositório e o pacote de entrega incluem o código e os resultados dessa rodada.
 
 Os testes ocorreram no ambiente Windows descrito na seção 3.5, com limite de 60 s de otimização por instância para cada solver. Cada execução usou uma thread, semente 0, a mesma redução de candidatos e nenhum warm start. A tabela registra uma medição por método e instância. O tempo total inclui construção, otimização e extração.
 
@@ -149,7 +108,7 @@ Os testes ocorreram no ambiente Windows descrito na seção 3.5, com limite de 6
 
 Nesta rodada, Gurobi certificou 9 ótimos e SCIP certificou 8. Os valores objetivos coincidiram nos 8 casos com ótimo certificado por ambos.
 Gurobi registrou menor tempo total em 8 dos 8 casos com ótimo certificado pelos dois solvers. A comparação descreve esta rodada e esta família de instâncias.
-Em 200/33, os resultados foram Gurobi Ótimo / 62 / 62 / 0.00% / 4.479 s e SCIP Factível / 63 / 62 / 1.59% / 60.518 s.
+Em 200 itens com semente 33, o Gurobi certificou 62 baús. O SCIP atingiu o limite de otimização com 63 baús e um limite inferior de 62.
 
 As 18 alocações completas passaram pela validação independente. Os logs, saídas e hashes das instâncias estão em results/comparacao_academica_60s.
 
@@ -165,7 +124,7 @@ Na implementação direta, ordenar custa $O(n\log n + m\log m)$. As varreduras d
 
 ### 4.2 Qualidade e tempo observados
 
-FFD produziu soluções válidas nas 12 instâncias. A comparação abaixo usa ótimo provado de SCIP (piloto até 100 itens; execuções de 60 s para 200, incluindo os ótimos certificados por Gurobi). Quando não há ótimo, a referência é apenas o limitante inferior de volume $(\mathrm{LB})$. Com $H$ baús na solução do FFD, usamos o excesso em relação ao ótimo $(\mathrm{OPT})$ e a distância ao limitante inferior, ambos em porcentagem.
+FFD produziu soluções válidas nas 12 instâncias. A comparação usa os ótimos certificados pelo SCIP no piloto para até 100 itens e os ótimos da rodada acadêmica para 200 itens. O Gurobi certificou o ótimo nas três instâncias de 200 itens. Quando não há ótimo, a referência é apenas o limitante inferior de volume $(\mathrm{LB})$. Com $H$ baús na solução do FFD, usamos o excesso em relação ao ótimo $(\mathrm{OPT})$ e a distância ao limitante inferior, ambos em porcentagem.
 
 $$
 \mathrm{Excesso}\;(\%)=100\,\frac{H-\mathrm{OPT}}{\mathrm{OPT}} \qquad \mathrm{Dist\hat{a}ncia}\;(\%)=100\,\frac{H-\mathrm{LB}}{\mathrm{LB}}

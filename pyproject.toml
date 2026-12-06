@@ -12,7 +12,7 @@ dependencies = []
 [project.optional-dependencies]
 solvers = ["pyscipopt==6.3.0", "gurobipy==13.0.3"]
 test = ["pytest==9.2.0"]
-report = ["reportlab>=4,<5"]
+report = ["reportlab>=4,<5", "matplotlib>=3.8,<4"]
 
 [project.scripts]
 survival-packing = "survival_packing.cli:main"

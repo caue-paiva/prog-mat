@@ -4,7 +4,7 @@
 
 **Grupo 7 | Bacharelado em Ciências de Computação | ICMC-USP**
 
-Ayrton da Costa Ganem Filho, Cauê Paiva Lira, Letícia Barbosa Neves, Luiz Felipe Diniz Costa e Yuri Donizete Claudino de Faria Santos.
+Ayrton da Costa Ganem Filho (nº USP 14560190), Cauê Paiva Lira (nº USP 14675416), Letícia Barbosa Neves (nº USP 14588659), Luiz Felipe Diniz Costa (nº USP 13782032) e Yuri Donizete Claudino de Faria Santos (nº USP 137225587).
 
 06/12/2026
 

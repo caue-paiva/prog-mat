@@ -6,9 +6,7 @@
 
 Ayrton da Costa Ganem Filho, Cauê Paiva Lira, Letícia Barbosa Neves, Luiz Felipe Diniz Costa e Yuri Donizete Claudino de Faria Santos.
 
-Relatório técnico de implementação e experimentos. Versão de 06/12/2026. Cenário fictício e dados sintéticos.
-
-**Da apresentação inicial à entrega.** A primeira apresentação usou os resultados do piloto, em que a licença restrita do Gurobi permitiu a comparação entre os dois solvers apenas nas instâncias de 20 itens. Antes da entrega, ativamos a licença acadêmica e executamos uma nova rodada com Gurobi e SCIP nas instâncias de 50, 100 e 200 itens. O repositório e o pacote final reúnem o código usado no benchmark e os resultados atualizados da comparação.
+06/12/2026
 
 ## 1. Introdução
 
@@ -127,7 +125,9 @@ SCIP reproduziu os seis ótimos de 50 e 100 itens. Em 200 itens, atingiu o limit
 
 ### 3.6 Comparação com a licença acadêmica
 
-Entre a primeira apresentação e a entrega, a ativação da licença acadêmica do Gurobi permitiu executar ambos os solvers nas mesmas nove instâncias de 50, 100 e 200 itens. A rodada ocorreu no ambiente Windows da seção 3.5, com limite de 60 s de otimização por instância para cada solver. O diretório results/comparacao_academica_60s contém as alocações, os logs, o ambiente e a tabela consolidada. Cada execução usou uma thread, semente 0, a mesma redução de candidatos e nenhum warm start. O tempo total inclui construção, otimização e extração. Os tempos representam uma medição por método e instância.
+A primeira apresentação mostrou os resultados do piloto. Com a licença restrita do Gurobi, a comparação com o SCIP ficou limitada às instâncias de 20 itens. Entre a apresentação e a entrega, ativamos a licença acadêmica do Gurobi e executamos os dois solvers nas mesmas nove instâncias de 50, 100 e 200 itens. O repositório e o pacote de entrega incluem o código e os resultados atualizados dessa rodada.
+
+Os testes ocorreram no ambiente Windows descrito na seção 3.5, com limite de 60 s de otimização por instância para cada solver. Cada execução usou uma thread, semente 0, a mesma redução de candidatos e nenhum warm start. A tabela registra uma medição por método e instância. O tempo total inclui construção, otimização e extração.
 
 | n / semente | Gurobi: status / baús / LB / gap / tempo | SCIP: status / baús / LB / gap / tempo |
 |---|---|---|

@@ -51,7 +51,7 @@ def paragraph(text, style):
     return Paragraph(text, style)
 
 
-def cover(title, subtitle, group, authors):
+def cover(title, subtitle, group, authors, date):
     first_authors, last_author = authors.rstrip('.').rsplit(' e ', 1)
     names = first_authors.split(', ') + [last_author]
     group_name, program, _ = group.strip('*').split(' | ')
@@ -70,7 +70,7 @@ def cover(title, subtitle, group, authors):
         paragraph(course, COVER),
         Spacer(1, 5.8 * cm),
         paragraph('São Carlos', COVER),
-        paragraph('2026', COVER),
+        paragraph(date, COVER),
         PageBreak(),
     ]
 
@@ -109,8 +109,9 @@ def page_number(canvas, document):
 
 def build():
     lines = [line.strip() for line in (ROOT / 'relatorio.md').read_text(encoding='utf-8').splitlines() if line.strip()]
-    story = cover(*lines[:4])
-    body = iter(lines[4:])
+    date = re.fullmatch(r'\d{2}/\d{2}/\d{4}', lines[4])
+    story = cover(*lines[:4], date=date[0] if date else '2026')
+    body = iter(lines[5:] if date else lines[4:])
     line = next(body, None)
     while line is not None:
         if line.startswith('|'):
